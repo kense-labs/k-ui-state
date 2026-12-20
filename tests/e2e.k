@@ -12,5 +12,12 @@ fn main() {
 
     let noop = ui_state::update_state(st, 2, 0);
     assert(noop.ok && !noop.changed && noop.rev == 2);
+    assert(ui_state::state_diagnostic(0) == "ok");
+    assert(ui_state::state_diagnostic(1) == "invalid_state_bounds");
+    assert(ui_state::state_diagnostic(2) == "stale_revision_conflict");
+    assert(ui_state::state_diagnostic(99) == "unknown_error");
+    var cov_s_1 = ui_state::ComponentState { rev: 1, value: 10, max_value: 0, dirty: false };
+    let cov_r_1 = ui_state::update_state(cov_s_1, 1, 15);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
