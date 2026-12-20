@@ -1,7 +1,7 @@
 namespace ui_state;
 
 import std;
-import .internal.core;
+import .internal.ui_state_core;
 
 struct ComponentState {
     rev:       i64  = 0,
@@ -32,7 +32,7 @@ fn update_state(state: ComponentState&, expected_rev: i64, delta: i64) -> StateR
     if expected_rev != state.rev {
         return StateResult { ok: false, rc: 2, rev: state.rev, value: state.value, changed: false };
     }
-    let next = core::apply_delta(state.value, delta, state.max_value);
+    let next = ui_state_core::apply_delta(state.value, delta, state.max_value);
     let changed = next != state.value;
     if changed {
         state.value = next;
