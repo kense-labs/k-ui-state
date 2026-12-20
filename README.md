@@ -1,6 +1,6 @@
 # k-ui-state
 
-K1216 · 组件状态管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1216 · 组件状态管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 受控组件单向状态机与版本号仲裁器，校验预期基线版本执行增量变更并检测并发陈旧写冲突。
 
@@ -11,7 +11,7 @@ K1216 · 组件状态管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ui_state;`：
 
 ```sh
-k add kense-labs/k-ui-state --version "^0.1.0"
+k add kense-labs/k-ui-state --version "^0.1.1"
 k lock
 k audit
 ```
