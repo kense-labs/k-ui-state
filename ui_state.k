@@ -18,14 +18,14 @@ struct StateResult {
     changed: bool = false,
 }
 
-fn state_diagnostic(rc: i64) -> const u8[:] {
+inline fn state_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_state_bounds"; }
     if rc == 2 { return "stale_revision_conflict"; }
     return "unknown_error";
 }
 
-fn update_state(state: ComponentState&, expected_rev: i64, delta: i64) -> StateResult {
+inline fn update_state(state: ComponentState&, expected_rev: i64, delta: i64) -> StateResult {
     if state.max_value <= 0 || state.rev < 0 {
         return StateResult { ok: false, rc: 1, .. };
     }
